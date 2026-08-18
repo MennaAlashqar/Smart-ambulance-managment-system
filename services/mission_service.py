@@ -1,0 +1,87 @@
+from datetime import datetime
+from models.mission import Mission
+from utils.file_handler import load_data, save_data
+
+DATA_FILE = "data/missions.json"
+
+class MissionService:
+    @staticmethod
+    def get_all_missions():
+        data = load_data(DATA_FILE)
+        return [Mission.from_dict(item) for item in data]
+
+    @staticmethod
+    def get_mission_by_id(mission_id):
+        missions = MissionService.get_all_missions()
+        for mission in missions:
+            if str(mission.mission_id) == str(mission_id):
+                return mission
+        return None
+
+    @staticmethod
+    def create_mission(data):
+        missions = load_data(DATA_FILE)
+        
+        new_mission = Mission(
+            mission_id=data["mission_id"],
+            emergency_id=data["emergency_id"],
+            patient_id=data["patient_id"],
+            ambulance_id=data["ambulance_id"],
+            driver_id=data["driver_id"],
+            status="Assigned"
+        )
+        
+        missions.append(new_mission.to_dict())
+        save_data(DATA_FILE, missions)
+        return True, "Mission created successfully."
+
+    @staticmethod
+    def start_mission(mission_id):
+        missions = load_data(DATA_FILE)
+        for m in missions:
+            if str(m.get("mission_id")) == str(mission_id):
+                if m["status"] in ["Cancelled", "Completed"]:
+                    return False, f"Cannot start a mission with status: {m['status']}"
+                
+                m["status"] = "In Progress"
+                m["start_time"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                save_data(DATA_FILE, missions)
+                return True, "Mission status updated to In Progress."
+        return False, "Mission not found."
+
+    @staticmethod
+    def complete_mission(mission_id):
+        missions = load_data(DATA_FILE)
+        for m in missions:
+            if str(m.get("mission_id")) == str(mission_id):
+                if m["status"] != "In Progress":
+                    return False, "Mission must be In Progress to be completed."
+                
+                m["status"] = "Completed"
+                m["end_time"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                save_data(DATA_FILE, missions)
+                return True, "Mission completed successfully."
+        return False, "Mission not found."
+
+    @staticmethod
+    def cancel_mission(mission_id):
+        missions = load_data(DATA_FILE)
+        for m in missions:
+            if str(m.get("mission_id")) == str(mission_id):
+                if m["status"] == "Completed":
+                    return False, "Cannot cancel a completed mission."
+                
+                m["status"] = "Cancelled"
+                save_data(DATA_FILE, missions)
+                return True, "Mission cancelled successfully."
+        return False, "Mission not found."
+
+    @staticmethod
+    def get_active_missions():
+        missions = MissionService.get_all_missions()
+        return [m for m in missions if m.status in ["Assigned", "In Progress"]]
+
+    @staticmethod
+    def get_mission_history():
+        missions = MissionService.get_all_missions()
+        return [m for m in missions if m.status in ["Completed", "Cancelled"]]
