@@ -1,5 +1,6 @@
 from models.patient import Patient
 from utils.file_handler import load_data, save_data
+from utils.helpers import generate_id
 
 DATA_FILE = "data/patients.json"
 
@@ -19,23 +20,28 @@ class PatientService:
 
     @staticmethod
     def add_patient(data):
-        patients = load_data(DATA_FILE)
+        patients_data = load_data(DATA_FILE)
         
-        for p in patients:
-            if str(p.get("patient_id")) == str(data.get("patient_id")):
-                return False, "Patient ID already exists."
+        existing_ids = [item.get("patient_id") for item in patients_data]
+        
+        patient_id = data.get("patient_id")
+        if not patient_id:
+            patient_id = generate_id("P", existing_ids)
+            
+        if patient_id in existing_ids:
+            return False, "Patient ID already exists."
 
         new_patient = Patient(
-            patient_id=data["patient_id"],
-            name=data["name"],
-            age=data["age"],
-            gender=data["gender"],
-            phone=data["phone"],
-            address=data["address"]
+            patient_id=patient_id,
+            name=data.get("name"),
+            age=data.get("age"),
+            gender=data.get("gender"),
+            phone=data.get("phone"),
+            address=data.get("address")
         )
         
-        patients.append(new_patient.to_dict())
-        save_data(DATA_FILE, patients)
+        patients_data.append(new_patient.to_dict())
+        save_data(DATA_FILE, patients_data)
         return True, "Patient added successfully."
 
     @staticmethod

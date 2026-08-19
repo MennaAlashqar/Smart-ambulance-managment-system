@@ -3,7 +3,7 @@ from utils.validators import validate_required,validate_choice
 from utils.helpers import  generate_id,  get_current_timestamp
 
 
-EMERGENCY_FILE = "data/emergenccies.json"
+EMERGENCY_FILE = "data/emergencies.json"
 
 status_value = ["Pending","Assigned","In Progress","Completed","Cancelled"]
 priority_value =["Critical","High","Medium","Low"]
