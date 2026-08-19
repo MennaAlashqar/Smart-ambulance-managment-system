@@ -1,6 +1,7 @@
 from datetime import datetime
 from models.mission import Mission
 from utils.file_handler import load_data, save_data
+from utils.helpers import generate_id
 
 DATA_FILE = "data/missions.json"
 
@@ -20,19 +21,28 @@ class MissionService:
 
     @staticmethod
     def create_mission(data):
-        missions = load_data(DATA_FILE)
+        missions_data = load_data(DATA_FILE)
         
+        existing_ids = [item.get("mission_id") for item in missions_data]
+        
+        mission_id = data.get("mission_id")
+        if not mission_id:
+            mission_id = generate_id("M", existing_ids)
+        
+        if mission_id in existing_ids:
+            return False, "Mission ID already exists."
+
         new_mission = Mission(
-            mission_id=data["mission_id"],
-            emergency_id=data["emergency_id"],
-            patient_id=data["patient_id"],
-            ambulance_id=data["ambulance_id"],
-            driver_id=data["driver_id"],
+            mission_id=mission_id,
+            emergency_id=data.get("emergency_id"),
+            patient_id=data.get("patient_id"),
+            ambulance_id=data.get("ambulance_id"),
+            driver_id=data.get("driver_id"),
             status="Assigned"
         )
         
-        missions.append(new_mission.to_dict())
-        save_data(DATA_FILE, missions)
+        missions_data.append(new_mission.to_dict())
+        save_data(DATA_FILE, missions_data)
         return True, "Mission created successfully."
 
     @staticmethod
