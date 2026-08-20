@@ -10,25 +10,23 @@ ambulances = []
 def add_ambulance(data):
     existing_data = load_data(FILE_PATH)
     existing_ids = [ambulance["ambulance_id"] for ambulance in existing_data]
-    ambulance_id = generate_id("M", existing_ids)
+    ambulance_id = generate_id("A", existing_ids)
     if not validate_choice(data["status"], ["available", "busy", "maintenance"]):
         raise ValueError("Invalid ambulance status")
 
     ambulance = Ambulance(
-        ambulance_id ,
-        data["ambulance_type"],
-        data["location"],
-        data["status"], 
-        data["plate_number"],
-        data["equipment"] ,
-        data["driver_id"]
-    )
+            ambulance_id,
+            data["location"],
+            data["status"],
+            data["plate_number"],
+            data["equipment"],
+            data["driver_id"]
+        )
 
     data_list = load_data(FILE_PATH)
 
     data_list.append({
         "ambulance_id": ambulance.ambulance_id,
-        "ambulance_type": ambulance.ambulance_type,
         "location": ambulance.location,
         "status": ambulance.status,
         "plate_number": ambulance.plate_number,

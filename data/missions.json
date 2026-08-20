@@ -1,1 +1,22 @@
-[]
+[
+    {
+        "mission_id": "M001",
+        "emergency_id": "E001",
+        "patient_id": "P001",
+        "ambulance_id": "M002",
+        "driver_id": "D001",
+        "status": "Completed",
+        "start_time": "2026-08-20 06:44:19",
+        "end_time": "2026-08-20 06:44:30"
+    },
+    {
+        "mission_id": "M002",
+        "emergency_id": "E002",
+        "patient_id": "P002",
+        "ambulance_id": "M001",
+        "driver_id": "D001",
+        "status": "Completed",
+        "start_time": "2026-08-20 07:04:37",
+        "end_time": "2026-08-20 07:04:41"
+    }
+]

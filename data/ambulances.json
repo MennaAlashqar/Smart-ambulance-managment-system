@@ -1,1 +1,18 @@
-[]
+[
+    {
+        "ambulance_id": "M001",
+        "location": "Main Branch",
+        "status": "available",
+        "plate_number": "RTY-7894",
+        "equipment": "Oxygen",
+        "driver_id": "D001"
+    },
+    {
+        "ambulance_id": "M002",
+        "location": "Main Branch",
+        "status": "available",
+        "plate_number": "POI-2563",
+        "equipment": "ICU",
+        "driver_id": "D003"
+    }
+]
