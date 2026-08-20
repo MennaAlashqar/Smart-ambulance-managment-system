@@ -1,18 +1,18 @@
 [
     {
         "patient_id": "P001",
-        "name": "omar syed",
-        "age": 20,
+        "name": "kareem syed",
+        "age": 22,
         "gender": "Male",
-        "phone": "+20 1251698745",
-        "address": "nikoiehteioetr"
+        "phone": "+20 1587936547",
+        "address": "rfhfjdg"
     },
     {
         "patient_id": "P002",
-        "name": "omar abdo",
-        "age": 32,
+        "name": "omar ahmed",
+        "age": 20,
         "gender": "Male",
-        "phone": "+20 1547896325",
-        "address": "fhuiohfhsu"
+        "phone": "+20 1221356987",
+        "address": "fhjhhd"
     }
 ]

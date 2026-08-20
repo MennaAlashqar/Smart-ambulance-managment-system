@@ -129,25 +129,38 @@ class AddAmbulanceDialog(QDialog):
 
     # Function to fetch and load unassigned drivers into the combobox
     def load_available_drivers(self):
+        self.driver_combo.clear() 
         self.driver_combo.addItem("-- Select Unassigned Driver --", None)
         try:
             drivers = get_unassigned_drivers()
             if drivers:
                 for driver in drivers:
                     # Safe extraction of driver details whether it's a dictionary or object
-                    if type(driver) == dict:
+                    if isinstance(driver, dict):
                         d_id = driver.get("driver_id") or driver.get("id", "")
-                        d_name = driver.get("name") or driver.get("full_name", "Unknown Driver")
-                        d_phone = driver.get("phone", "")
+                        d_name = (
+                            driver.get("name") or 
+                            driver.get("full_name") or 
+                            driver.get("driver_name") or 
+                            f"{driver.get('first_name', '')} {driver.get('last_name', '')}".strip() or 
+                            "Unknown Driver"
+                        )
+                        d_phone = driver.get("phone") or driver.get("phone_number", "")
                     else:
-                        d_id = getattr(driver, "driver_id", "")
-                        d_name = getattr(driver, "name", "Unknown Driver")
-                        d_phone = getattr(driver, "phone", "")
+                        d_id = getattr(driver, "driver_id", getattr(driver, "id", ""))
+                        d_name = (
+                            getattr(driver, "name", None) or 
+                            getattr(driver, "full_name", None) or 
+                            getattr(driver, "driver_name", None) or 
+                            "Unknown Driver"
+                        )
+                        d_phone = getattr(driver, "phone", getattr(driver, "phone_number", ""))
                     
                     display_text = f"{d_name} ({d_phone})" if d_phone else d_name
                     self.driver_combo.addItem(display_text, d_id)
-        except:
-            pass
+        except Exception as e:
+            print(f"Error loading drivers: {e}")
+
 
     # Function to validate inputs and save the new ambulance data
     def save_ambulance(self):
