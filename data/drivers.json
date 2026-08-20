@@ -1,23 +1,16 @@
 [
     {
         "driver_id": "D001",
-        "driver_name": "ahmed hosny",
-        "driver_phone": "01548956236",
+        "driver_name": "hassan ahmed",
+        "driver_phone": "01157849698",
         "license_number": "789456",
-        "status": "available"
+        "status": "busy"
     },
     {
         "driver_id": "D002",
-        "driver_name": "kareem adly",
-        "driver_phone": "01212356987",
-        "license_number": "123564",
-        "status": "available"
-    },
-    {
-        "driver_id": "D003",
-        "driver_name": "ayoub mohamed",
-        "driver_phone": "01231245698",
-        "license_number": "741852",
+        "driver_name": "mohamed ahmed",
+        "driver_phone": "01587986542",
+        "license_number": "2563147",
         "status": "available"
     }
 ]
