@@ -32,13 +32,17 @@ class MissionService:
         if mission_id in existing_ids:
             return False, "Mission ID already exists."
 
+        current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
         new_mission = Mission(
             mission_id=mission_id,
             emergency_id=data.get("emergency_id"),
             patient_id=data.get("patient_id"),
             ambulance_id=data.get("ambulance_id"),
             driver_id=data.get("driver_id"),
-            status="Assigned"
+            status="Assigned",
+            start_time=current_time,  
+            end_time=None
         )
         
         missions_data.append(new_mission.to_dict())
@@ -64,13 +68,26 @@ class MissionService:
         missions = load_data(DATA_FILE)
         for m in missions:
             if str(m.get("mission_id")) == str(mission_id):
-                if m["status"] != "In Progress":
-                    return False, "Mission must be In Progress to be completed."
+
+                if m["status"] not in ["Assigned", "In Progress"]:
+                    return False, "Mission must be Assigned or In Progress to be completed."
                 
-                m["status"] = "Completed"
+                if not m.get("start_time"):
+                    m["start_time"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 m["end_time"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                m["status"] = "Completed"
+                
+                from services.emergency_service import update_emergency_status
+                update_emergency_status(m.get("emergency_id"), "Completed")
+                
+                from services.ambulance_service import update_ambulance_status
+                update_ambulance_status(m.get("ambulance_id"), "available")
+                
+                from services.driver_service import update_driver_status
+                update_driver_status(m.get("driver_id"), "available")
+                
                 save_data(DATA_FILE, missions)
-                return True, "Mission completed successfully."
+                return True, "Mission, Ambulance, and Driver updated successfully."
         return False, "Mission not found."
 
     @staticmethod

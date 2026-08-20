@@ -100,3 +100,19 @@ def get_available_drivers():
             available_drivers.append(driver)
     return available_drivers
 
+def get_unassigned_drivers():
+    drivers = load_data(FILE_PATH)
+    
+    from services.ambulance_service import get_all_ambulances
+    ambulances = get_all_ambulances()
+    
+    assigned_driver_ids = {str(amb.get("driver_id")) for amb in ambulances if amb.get("driver_id")}
+    
+    unassigned_drivers = []
+    for driver in drivers:
+        driver_id = str(driver.get("driver_id"))
+
+        if driver_id not in assigned_driver_ids:
+            unassigned_drivers.append(driver)
+            
+    return unassigned_drivers

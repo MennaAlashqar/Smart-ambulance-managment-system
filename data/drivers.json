@@ -1,1 +1,23 @@
-[]
+[
+    {
+        "driver_id": "D001",
+        "driver_name": "ahmed hosny",
+        "driver_phone": "01548956236",
+        "license_number": "789456",
+        "status": "available"
+    },
+    {
+        "driver_id": "D002",
+        "driver_name": "kareem adly",
+        "driver_phone": "01212356987",
+        "license_number": "123564",
+        "status": "available"
+    },
+    {
+        "driver_id": "D003",
+        "driver_name": "ayoub mohamed",
+        "driver_phone": "01231245698",
+        "license_number": "741852",
+        "status": "available"
+    }
+]

@@ -1,1 +1,18 @@
-[]
+[
+    {
+        "patient_id": "P001",
+        "name": "omar syed",
+        "age": 20,
+        "gender": "Male",
+        "phone": "+20 1251698745",
+        "address": "nikoiehteioetr"
+    },
+    {
+        "patient_id": "P002",
+        "name": "omar abdo",
+        "age": 32,
+        "gender": "Male",
+        "phone": "+20 1547896325",
+        "address": "fhuiohfhsu"
+    }
+]
