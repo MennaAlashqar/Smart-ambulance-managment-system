@@ -26,7 +26,6 @@
 
 ## 📂 Project Architecture
 
-```text
 ├── gui/                  # PyQt5 graphical user interfaces, main window & dialogs
 ├── services/             # Core business logic (Dispatch, Mission, Patient, Ambulance, Driver services)
 ├── models/               # Data structures and entities
@@ -35,3 +34,33 @@
 ├── tests/                # System integrity and end-to-end testing modules
 ├── main.py               # Application entry point
 └── requirements.txt      # Project dependencies
+
+---
+
+## 🚀 Installation & Running
+
+1. **Clone the repository:**
+   git clone https://github.com/AhmedMoataz-Ali/Smart-Ambulance-Management-System.git
+   cd Smart-Ambulance-Management-System
+
+2. **Install dependencies:**
+   pip install -r requirements.txt
+
+3. **Run the application:**
+   python main.py
+
+---
+
+## 👥 Team Members & Responsibilities
+
+| Team Member | Role & Key Contributions |
+| :--- | :--- |
+| **Ahmed Moataz** | **Lead Developer & System Architect:** Developed the complete GUI, engineered the core backend modules (including the advanced dispatch engine, handler, and helper systems), performed full system integration and end-to-end testing, and managed the project repository. |
+| **Alaa Fayez** | Developed input validation mechanisms and emergency request management modules. |
+| **Menna Alashqar** | Implemented ambulance fleet control and driver management subsystems. |
+| **Aya Sayed** | Handled mission control and patient database management modules. |
+
+---
+
+## 📊 Project Status
+✅ **Production Ready / Graduation Defense Version**
